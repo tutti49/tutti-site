@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | TUTTI VAPE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background: #000; color: #fff; }
+        .neon-green { color: #39FF14; }
+        #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <nav class="flex justify-between items-center p-6 sticky top-0 bg-black/95 border-b border-zinc-900 z-50">
+        <a href="index.html" class="text-3xl font-black neon-green italic tracking-tighter">TUTTI</a>
+        <div class="flex gap-6 font-bold text-xs uppercase tracking-widest">
+            <a href="index.html" class="hover:neon-green transition">Home</a>
+            <a href="about.html" class="neon-green">About</a>
+            <a href="contact.html" class="hover:neon-green transition">Contact</a>
+        </div>
+    </nav>
+
+    <main class="py-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <h1 class="text-7xl font-black uppercase italic mb-12">CHI <span class="neon-green">7NA?</span></h1>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=600" class="rounded-[40px] border-2 border-neon-green">
+                <div class="space-y-6">
+                    <p class="text-xl text-zinc-300 leading-relaxed italic">
+                        TUTTI VAPE machi ghir magasin, 7na community dyal l-vapers f l-meghrib. 
+                        bdina b hadaf wa7ed: n-jib l-maroc a7ssan l-markat l-alamiya (E-liquids, Pods, Disposables) b-prixat m3qoula w sela3 <span class="neon-green">Originale 100%</span>.
+                    </p>
+                    <p class="text-zinc-400">
+                        Stock dyalna kitcharja kol simana, w dima 3ndna l-جديد f Tanger, Casa w Marrakech.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Copy l-script dyal s-sma (3D Background) hna bch ybqa kheddam
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg-canvas'), alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        const particlesGeometry = new THREE.BufferGeometry();
+        const posArray = new Float32Array(1000 * 3);
+        for(let i=0; i<3000; i++){ posArray[i] = (Math.random() - 0.5) * 10; }
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particlesMesh = new THREE.Points(particlesGeometry, new THREE.PointsMaterial({ size: 0.005, color: '#39FF14' }));
+        scene.add(particlesMesh); camera.position.z = 3;
+        function animate() { requestAnimationFrame(animate); particlesMesh.rotation.y += 0.001; renderer.render(scene, camera); }
+        animate();
+    </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUTTI | Official Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #030303; color: #fff; }
+        .neon-green { color: #39FF14; }
+        .bg-neon-green { background-color: #39FF14; }
+        .product-card { background: #0a0a0a; border: 1px solid #111; border-radius: 35px; transition: 0.4s; overflow: hidden; }
+        .product-card:hover { border-color: #39FF14; transform: translateY(-10px); }
+        .cart-sidebar { position: fixed; top: 0; right: 0; width: 350px; height: 100vh; background: #000; z-index: 1000; transform: translateX(100%); transition: 0.4s; border-left: 1px solid #222; padding: 2rem; }
+        .cart-sidebar.open { transform: translateX(0); }
+    </style>
+</head>
+<body>
+    <div id="cartSidebar" class="cart-sidebar flex flex-col shadow-2xl">
+        <div class="flex justify-between items-center mb-10">
+            <h2 class="text-2xl font-black neon-green italic uppercase">Your Cart</h2>
+            <button onclick="toggleCart()" class="text-white text-2xl">✕</button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto space-y-4"></div>
+        <div class="border-t border-zinc-800 pt-6 mt-6">
+            <div class="flex justify-between text-xl font-black mb-6 uppercase"><span>Total:</span><span id="cart-total" class="neon-green">0 DH</span></div>
+            <button class="w-full bg-neon-green text-black py-4 rounded-xl font-black uppercase">Finish Order</button>
+        </div>
+    </div>
+
+    <nav class="flex justify-between items-center p-6 bg-black border-b border-zinc-900 sticky top-0 z-50">
+        <a href="index.html" class="text-3xl font-black neon-green italic tracking-tighter">TUTTI</a>
+        <button onclick="toggleCart()" class="relative p-3 bg-zinc-900 rounded-full">
+            🛒<span id="cart-count" class="absolute -top-1 -right-1 bg-neon-green text-black text-[10px] px-2 rounded-full font-bold">0</span>
+        </button>
+    </nav>
+
+    <section class="py-20 px-6 md:px-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16">
+                <h1 class="text-6xl font-black uppercase italic mb-2 tracking-tighter">OFFICIAL <span class="neon-green">SHOP</span></h1>
+                <p class="text-zinc-500 font-bold uppercase text-xs tracking-[0.3em]">Explore our professional vape collection</p>
+            </div>
+
+            <div id="products-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                </div>
+        </div>
+    </section>
+
+    <script>
+        let products = [
+            { id: 1, name: "PRO MAX 5000", price: 150, img: "https://images.unsplash.com/photo-1559819614-8139f6040854?w=500" },
+            { id: 2, name: "CLASSIC POD", price: 120, img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500" },
+            { id: 3, name: "ULTRA BREEZE", price: 180, img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=500" },
+            { id: 4, name: "NEON MIST", price: 135, img: "https://images.unsplash.com/photo-1559819614-8139f6040854?w=500" },
+            { id: 5, name: "VAPE ELITE", price: 200, img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500" },
+            { id: 6, name: "TABAC GOLD", price: 90, img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=500" },
+            { id: 7, name: "ICE MINT", price: 140, img: "https://images.unsplash.com/photo-1559819614-8139f6040854?w=500" },
+            { id: 8, name: "DARK LIQUID", price: 110, img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500" }
+        ];
+        let cart = [];
+
+        function renderShop() {
+            const container = document.getElementById('products-container');
+            container.innerHTML = products.map(p => `
+                <div class="product-card p-6 group">
+                    <div class="h-64 mb-6 overflow-hidden rounded-2xl bg-zinc-900 flex items-center justify-center">
+                        <img src="${p.img}" class="h-full w-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h3 class="font-black uppercase italic text-xl mb-1">${p.name}</h3>
+                    <div class="flex justify-between items-center mt-4">
+                        <span class="text-2xl font-black neon-green">${p.price} DH</span>
+                        <button onclick="addToCart('${p.name}', ${p.price})" class="bg-white text-black px-6 py-2 rounded-xl font-black uppercase text-xs hover:bg-neon-green transition">Add</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() { document.getElementById('cartSidebar').classList.toggle('open'); }
+        function addToCart(name, price) { 
+            cart.push({name, price}); 
+            document.getElementById('cart-count').innerText = cart.length;
+            updateCartUI();
+            toggleCart();
+        }
+        function updateCartUI() {
+            const list = document.getElementById('cart-items');
+            list.innerHTML = cart.map(i => `<div class="flex justify-between border-b border-zinc-900 py-3 font-bold text-xs"><span>${i.name}</span><span class="neon-green">${i.price} DH</span></div>`).join('');
+            document.getElementById('cart-total').innerText = cart.reduce((s, i) => s + i.price, 0) + " DH";
+        }
+        renderShop();
+    </script>
+</body>
+</html>
